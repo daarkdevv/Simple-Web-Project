@@ -1,0 +1,15 @@
+.PixelFont{
+    font-family: 'Jersey 10';
+  font-style: normal;
+  font-weight: normal;
+}
+
+.Centerr{
+    border: 5px solid yellow;
+}
+
+#imagee{
+    height: 400px;
+    width: 600px;
+}
+

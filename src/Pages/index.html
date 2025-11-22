@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Game</title>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Agu+Display&family=Jersey+10&family=Luckiest+Guy&family=Michroma&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <style>
+
+        body , html{
+            height: 100%;
+            margin: 0;
+            background-color: rgb(82, 64, 99);
+        }
+
+     .container{
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+     }
+
+
+
+     .Dice{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        flex-basis: 2fr;
+        flex-grow: 1;
+        gap: 15px 15px;
+     }
+
+     .Dice > div{
+        flex-basis: 1fr;
+        flex-shrink: 1;
+        gap: 10px 10px;
+        padding: 30px;
+     }
+
+     .footerr{
+        flex-basis: 1fr;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        align-items: center;
+        justify-content: center;
+     }
+     
+    
+     img{
+        width: 100%;
+        height: auto;
+        border-radius: 25px;
+     }
+     
+     h2{
+        text-align: center;
+          color: rgb(44, 44, 44);
+        
+     }
+
+     h1{
+        text-align: center;
+        font-size: 8vh;
+        color: rgb(44, 44, 44);
+     }
+     
+     button{
+        background-color: rgb(88, 10, 177);
+        height: 75%;
+        width: 50%;
+        border-radius: 5px;
+        font-size: 3rem;
+        box-shadow: 10px 10px 0px 0px rgba(0, 0, 0, 0.75);
+-webkit-box-shadow: 10px 10px 0px 0px rgba(0, 0, 0, 0.75);
+     }
+
+     *{
+        font-family: "Luckiest Guy", cursive;
+     }
+
+     @media (min-width: 700px) {
+             img{
+        width: 60%;
+        height: auto;
+     }
+
+     .DiceContainer{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+     }
+
+     .luckiest-guy-regular {
+  font-family: "Luckiest Guy", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+     }
+
+  
+    </style>
+
+    
+<div class="container">  
+    <div class="titlee"><h1>Welcome To The Dice Game</h1></div>
+    <div class="Dice">  
+        <div class="DiceContainer"> <h2>Player 1</h2> <img src="../Images/dice1.png" alt=""></div>
+        <div class="DiceContainer"> <h2>Player 2</h2> <img src="../Images/dice1.png" alt=""></div>   
+    </div>
+    <div class="footerr"> <button>Roll The Dices!</button>All Rights Reserved <footer></footer> </div>
+</div>
+
+<script>
+   
+
+   
+   const img1 = document.querySelectorAll("img")[0];
+   const img2 = document.querySelectorAll("img")[1];
+   const MainTitle = document.querySelector("h1");
+
+    let ImgPaths = "../Images/dice";
+    let ImgType = ".png";
+
+   const PlayerButton = document.querySelector("button");
+   alert("Working");
+
+   PlayerButton.addEventListener("click", () => 
+   {
+     RollTheDices();
+   }
+);
+   
+
+   function RollTheDices(){
+       let Player1 = GetRandomNumber(6);
+      let Player2 = GetRandomNumber(6);
+
+     
+   
+      img1.setAttribute("src",ImgPaths + Player1 + ImgType)
+      img2.setAttribute("src",ImgPaths + Player2 + ImgType)
+ 
+       if(Player1 > Player2)
+       {
+         MainTitle.textContent = "Player 1 WINS!";
+       }
+       else if ( Player1 == Player2)
+       {
+         MainTitle.textContent = "Its a Fair Tie :) !";
+       }
+       else
+       {
+        MainTitle.textContent = "Player 2 WINS!";
+       }
+
+   }
+
+
+   function GetRandomNumber(Range)
+   {
+    return Math.floor(Math.random() * Range) + 1;
+   }
+
+   
+
+
+</script>
+
+
+</body>
+</html>
