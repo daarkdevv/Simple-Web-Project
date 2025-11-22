@@ -2,19 +2,6 @@
 
 This project is a simple web application that demonstrates the use of HTML, CSS, and JavaScript.
 
-## Project Structure
-
-```
-html-project
-├── src
-│   ├── index.html       # Main HTML document
-│   ├── styles
-│   │   └── style.css    # Styles for the HTML document
-│   └── scripts
-│       └── main.js      # JavaScript code for interactivity
-└── README.md            # Project documentation
-```
-
 ## Getting Started
 
 To set up and run this project, follow these steps:
